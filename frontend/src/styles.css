@@ -107,6 +107,26 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
 
 .methodology-page { max-width: 860px; margin-inline: auto; padding-bottom: 64px; }
 .methodology-page .intro-text a { color: #285774; font-weight: 620; text-underline-offset: 3px; }
+.methodology-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.methodology-tabs button {
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 7px 7px 0 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+}
+.methodology-tabs button:hover { background: #edeae1; color: var(--ink); }
+.methodology-tabs button[aria-selected='true'] { border-bottom-color: var(--brass); background: var(--paper); color: var(--ink); }
 .methodology-document {
   padding: clamp(18px, 5vw, 48px);
   border: 1px solid var(--rule);
@@ -147,6 +167,12 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
   line-height: 1.65;
 }
 .methodology-document a { color: #285774; text-underline-offset: 3px; }
+.methodology-figure { margin: 16px 0 0; }
+.methodology-figure a { display: block; border-radius: 8px; }
+.methodology-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: inherit; }
+.methodology-figure figcaption { margin-top: 9px; color: var(--muted); font-size: 13px; }
+.methodology-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 288px); gap: 24px; align-items: start; }
+.methodology-example .methodology-figure { width: 100%; max-width: 288px; margin: 0; }
 .methodology-scripts { margin-bottom: 20px; padding: 20px clamp(18px, 5vw, 48px); }
 .methodology-scripts h2 { margin-bottom: 5px; font-size: 25px; }
 .methodology-scripts p { color: var(--muted); }
@@ -229,6 +255,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
   .methodology-page { padding-bottom: 36px; }
   .methodology-document { font-size: 14px; }
   .methodology-document h3 { margin-top: 22px; padding-top: 18px; }
+  .methodology-example { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 }
 
 @media (max-width: 510px) {

@@ -1,0 +1,496 @@
+2026-12-04 11:13:19,508 [INFO] Starting batch OCR on 219 PNG files
+2026-12-04 11:13:19,508 [INFO] Processing: vol4-000.png
+2026-12-04 11:13:20,224 [INFO] Tesseract log for vol4-000.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:13:20,224 [INFO] Saved: vol4-000.txt (317 chars)
+2026-12-04 11:13:20,224 [INFO] Processing: vol4-001.png
+2026-12-04 11:13:22,131 [INFO] Saved: vol4-001.txt (1486 chars)
+2026-12-04 11:13:22,131 [INFO] Processing: vol4-002.png
+2026-12-04 11:13:23,682 [INFO] Saved: vol4-002.txt (1376 chars)
+2026-12-04 11:13:23,682 [INFO] Processing: vol4-003.png
+2026-12-04 11:13:26,117 [INFO] Saved: vol4-003.txt (1963 chars)
+2026-12-04 11:13:26,117 [INFO] Processing: vol4-004.png
+2026-12-04 11:13:29,025 [INFO] Saved: vol4-004.txt (1933 chars)
+2026-12-04 11:13:29,025 [INFO] Processing: vol4-005.png
+2026-12-04 11:13:30,866 [INFO] Saved: vol4-005.txt (1607 chars)
+2026-12-04 11:13:30,866 [INFO] Processing: vol4-006.png
+2026-12-04 11:13:32,757 [INFO] Saved: vol4-006.txt (1633 chars)
+2026-12-04 11:13:32,757 [INFO] Processing: vol4-007.png
+2026-12-04 11:13:34,614 [INFO] Saved: vol4-007.txt (1409 chars)
+2026-12-04 11:13:34,614 [INFO] Processing: vol4-008.png
+2026-12-04 11:13:36,639 [INFO] Saved: vol4-008.txt (1390 chars)
+2026-12-04 11:13:36,639 [INFO] Processing: vol4-009.png
+2026-12-04 11:13:38,684 [INFO] Saved: vol4-009.txt (1710 chars)
+2026-12-04 11:13:38,684 [INFO] Processing: vol4-010.png
+2026-12-04 11:13:41,949 [INFO] Saved: vol4-010.txt (2467 chars)
+2026-12-04 11:13:41,949 [INFO] Processing: vol4-011.png
+2026-12-04 11:13:44,078 [INFO] Saved: vol4-011.txt (1731 chars)
+2026-12-04 11:13:44,078 [INFO] Processing: vol4-012.png
+2026-12-04 11:13:46,698 [INFO] Saved: vol4-012.txt (2082 chars)
+2026-12-04 11:13:46,698 [INFO] Processing: vol4-013.png
+2026-12-04 11:13:49,003 [INFO] Saved: vol4-013.txt (1909 chars)
+2026-12-04 11:13:49,004 [INFO] Processing: vol4-014.png
+2026-12-04 11:13:51,661 [INFO] Saved: vol4-014.txt (1959 chars)
+2026-12-04 11:13:51,661 [INFO] Processing: vol4-015.png
+2026-12-04 11:13:53,806 [INFO] Saved: vol4-015.txt (1764 chars)
+2026-12-04 11:13:53,806 [INFO] Processing: vol4-016.png
+2026-12-04 11:13:56,246 [INFO] Saved: vol4-016.txt (1577 chars)
+2026-12-04 11:13:56,246 [INFO] Processing: vol4-017.png
+2026-12-04 11:13:58,140 [INFO] Saved: vol4-017.txt (1455 chars)
+2026-12-04 11:13:58,140 [INFO] Processing: vol4-018.png
+2026-12-04 11:14:00,352 [INFO] Saved: vol4-018.txt (1560 chars)
+2026-12-04 11:14:00,352 [INFO] Processing: vol4-019.png
+2026-12-04 11:14:02,615 [INFO] Saved: vol4-019.txt (1952 chars)
+2026-12-04 11:14:02,615 [INFO] Processing: vol4-020.png
+2026-12-04 11:14:05,252 [INFO] Saved: vol4-020.txt (2101 chars)
+2026-12-04 11:14:05,252 [INFO] Processing: vol4-021.png
+2026-12-04 11:14:07,369 [INFO] Saved: vol4-021.txt (1862 chars)
+2026-12-04 11:14:07,369 [INFO] Processing: vol4-022.png
+2026-12-04 11:14:10,137 [INFO] Saved: vol4-022.txt (2059 chars)
+2026-12-04 11:14:10,137 [INFO] Processing: vol4-023.png
+2026-12-04 11:14:12,628 [INFO] Saved: vol4-023.txt (1933 chars)
+2026-12-04 11:14:12,628 [INFO] Processing: vol4-024.png
+2026-12-04 11:14:15,029 [INFO] Saved: vol4-024.txt (2115 chars)
+2026-12-04 11:14:15,029 [INFO] Processing: vol4-025.png
+2026-12-04 11:14:17,058 [INFO] Saved: vol4-025.txt (1818 chars)
+2026-12-04 11:14:17,058 [INFO] Processing: vol4-026.png
+2026-12-04 11:14:19,687 [INFO] Saved: vol4-026.txt (2082 chars)
+2026-12-04 11:14:19,687 [INFO] Processing: vol4-027.png
+2026-12-04 11:14:22,231 [INFO] Saved: vol4-027.txt (2244 chars)
+2026-12-04 11:14:22,231 [INFO] Processing: vol4-028.png
+2026-12-04 11:14:24,168 [INFO] Saved: vol4-028.txt (1418 chars)
+2026-12-04 11:14:24,168 [INFO] Processing: vol4-029.png
+2026-12-04 11:14:26,220 [INFO] Saved: vol4-029.txt (1720 chars)
+2026-12-04 11:14:26,220 [INFO] Processing: vol4-030.png
+2026-12-04 11:14:28,397 [INFO] Saved: vol4-030.txt (1883 chars)
+2026-12-04 11:14:28,397 [INFO] Processing: vol4-031.png
+2026-12-04 11:14:30,282 [INFO] Saved: vol4-031.txt (1751 chars)
+2026-12-04 11:14:30,282 [INFO] Processing: vol4-032.png
+2026-12-04 11:14:32,162 [INFO] Saved: vol4-032.txt (1720 chars)
+2026-12-04 11:14:32,162 [INFO] Processing: vol4-033.png
+2026-12-04 11:14:34,313 [INFO] Saved: vol4-033.txt (2190 chars)
+2026-12-04 11:14:34,313 [INFO] Processing: vol4-034.png
+2026-12-04 11:14:35,684 [INFO] Saved: vol4-034.txt (1161 chars)
+2026-12-04 11:14:35,684 [INFO] Processing: vol4-035.png
+2026-12-04 11:14:37,859 [INFO] Saved: vol4-035.txt (2181 chars)
+2026-12-04 11:14:37,860 [INFO] Processing: vol4-036.png
+2026-12-04 11:14:40,053 [INFO] Saved: vol4-036.txt (2058 chars)
+2026-12-04 11:14:40,053 [INFO] Processing: vol4-037.png
+2026-12-04 11:14:41,346 [INFO] Saved: vol4-037.txt (901 chars)
+2026-12-04 11:14:41,346 [INFO] Processing: vol4-038.png
+2026-12-04 11:14:43,348 [INFO] Saved: vol4-038.txt (1213 chars)
+2026-12-04 11:14:43,348 [INFO] Processing: vol4-039.png
+2026-12-04 11:14:45,717 [INFO] Saved: vol4-039.txt (2148 chars)
+2026-12-04 11:14:45,717 [INFO] Processing: vol4-040.png
+2026-12-04 11:14:47,289 [INFO] Saved: vol4-040.txt (1280 chars)
+2026-12-04 11:14:47,289 [INFO] Processing: vol4-041.png
+2026-12-04 11:14:49,381 [INFO] Saved: vol4-041.txt (2108 chars)
+2026-12-04 11:14:49,381 [INFO] Processing: vol4-042.png
+2026-12-04 11:14:51,835 [INFO] Saved: vol4-042.txt (2208 chars)
+2026-12-04 11:14:51,835 [INFO] Processing: vol4-043.png
+2026-12-04 11:14:53,723 [INFO] Saved: vol4-043.txt (1788 chars)
+2026-12-04 11:14:53,723 [INFO] Processing: vol4-044.png
+2026-12-04 11:14:55,905 [INFO] Saved: vol4-044.txt (1925 chars)
+2026-12-04 11:14:55,905 [INFO] Processing: vol4-045.png
+2026-12-04 11:14:58,364 [INFO] Saved: vol4-045.txt (2135 chars)
+2026-12-04 11:14:58,364 [INFO] Processing: vol4-046.png
+2026-12-04 11:15:00,493 [INFO] Saved: vol4-046.txt (2239 chars)
+2026-12-04 11:15:00,493 [INFO] Processing: vol4-047.png
+2026-12-04 11:15:02,958 [INFO] Saved: vol4-047.txt (2033 chars)
+2026-12-04 11:15:02,958 [INFO] Processing: vol4-048.png
+2026-12-04 11:15:05,242 [INFO] Saved: vol4-048.txt (1840 chars)
+2026-12-04 11:15:05,242 [INFO] Processing: vol4-049.png
+2026-12-04 11:15:08,158 [INFO] Saved: vol4-049.txt (2620 chars)
+2026-12-04 11:15:08,159 [INFO] Processing: vol4-050.png
+2026-12-04 11:15:10,590 [INFO] Saved: vol4-050.txt (1991 chars)
+2026-12-04 11:15:10,590 [INFO] Processing: vol4-051.png
+2026-12-04 11:15:12,750 [INFO] Saved: vol4-051.txt (1932 chars)
+2026-12-04 11:15:12,750 [INFO] Processing: vol4-052.png
+2026-12-04 11:15:14,982 [INFO] Saved: vol4-052.txt (2246 chars)
+2026-12-04 11:15:14,982 [INFO] Processing: vol4-053.png
+2026-12-04 11:15:17,157 [INFO] Saved: vol4-053.txt (1825 chars)
+2026-12-04 11:15:17,157 [INFO] Processing: vol4-054.png
+2026-12-04 11:15:19,760 [INFO] Saved: vol4-054.txt (2526 chars)
+2026-12-04 11:15:19,761 [INFO] Processing: vol4-055.png
+2026-12-04 11:15:21,833 [INFO] Saved: vol4-055.txt (1705 chars)
+2026-12-04 11:15:21,833 [INFO] Processing: vol4-056.png
+2026-12-04 11:15:24,579 [INFO] Saved: vol4-056.txt (2629 chars)
+2026-12-04 11:15:24,580 [INFO] Processing: vol4-057.png
+2026-12-04 11:15:27,229 [INFO] Saved: vol4-057.txt (2470 chars)
+2026-12-04 11:15:27,229 [INFO] Processing: vol4-058.png
+2026-12-04 11:15:30,490 [INFO] Saved: vol4-058.txt (2551 chars)
+2026-12-04 11:15:30,490 [INFO] Processing: vol4-059.png
+2026-12-04 11:15:32,590 [INFO] Saved: vol4-059.txt (1816 chars)
+2026-12-04 11:15:32,590 [INFO] Processing: vol4-060.png
+2026-12-04 11:15:34,945 [INFO] Saved: vol4-060.txt (2205 chars)
+2026-12-04 11:15:34,945 [INFO] Processing: vol4-061.png
+2026-12-04 11:15:37,605 [INFO] Saved: vol4-061.txt (2138 chars)
+2026-12-04 11:15:37,605 [INFO] Processing: vol4-062.png
+2026-12-04 11:15:40,386 [INFO] Saved: vol4-062.txt (2161 chars)
+2026-12-04 11:15:40,386 [INFO] Processing: vol4-063.png
+2026-12-04 11:15:42,733 [INFO] Saved: vol4-063.txt (1863 chars)
+2026-12-04 11:15:42,733 [INFO] Processing: vol4-064.png
+2026-12-04 11:15:44,817 [INFO] Saved: vol4-064.txt (2076 chars)
+2026-12-04 11:15:44,817 [INFO] Processing: vol4-065.png
+2026-12-04 11:15:47,042 [INFO] Saved: vol4-065.txt (1939 chars)
+2026-12-04 11:15:47,042 [INFO] Processing: vol4-066.png
+2026-12-04 11:15:49,845 [INFO] Saved: vol4-066.txt (2540 chars)
+2026-12-04 11:15:49,845 [INFO] Processing: vol4-067.png
+2026-12-04 11:15:52,580 [INFO] Saved: vol4-067.txt (2544 chars)
+2026-12-04 11:15:52,580 [INFO] Processing: vol4-068.png
+2026-12-04 11:15:55,302 [INFO] Saved: vol4-068.txt (2795 chars)
+2026-12-04 11:15:55,302 [INFO] Processing: vol4-069.png
+2026-12-04 11:15:57,675 [INFO] Saved: vol4-069.txt (2157 chars)
+2026-12-04 11:15:57,675 [INFO] Processing: vol4-070.png
+2026-12-04 11:15:59,925 [INFO] Saved: vol4-070.txt (2096 chars)
+2026-12-04 11:15:59,925 [INFO] Processing: vol4-071.png
+2026-12-04 11:16:02,376 [INFO] Saved: vol4-071.txt (2357 chars)
+2026-12-04 11:16:02,377 [INFO] Processing: vol4-072.png
+2026-12-04 11:16:05,341 [INFO] Saved: vol4-072.txt (2424 chars)
+2026-12-04 11:16:05,341 [INFO] Processing: vol4-073.png
+2026-12-04 11:16:08,354 [INFO] Saved: vol4-073.txt (2379 chars)
+2026-12-04 11:16:08,354 [INFO] Processing: vol4-074.png
+2026-12-04 11:16:10,708 [INFO] Saved: vol4-074.txt (1709 chars)
+2026-12-04 11:16:10,708 [INFO] Processing: vol4-075.png
+2026-12-04 11:16:13,623 [INFO] Saved: vol4-075.txt (2660 chars)
+2026-12-04 11:16:13,623 [INFO] Processing: vol4-076.png
+2026-12-04 11:16:16,091 [INFO] Saved: vol4-076.txt (2417 chars)
+2026-12-04 11:16:16,094 [INFO] Processing: vol4-077.png
+2026-12-04 11:16:18,696 [INFO] Saved: vol4-077.txt (2539 chars)
+2026-12-04 11:16:18,696 [INFO] Processing: vol4-078.png
+2026-12-04 11:16:20,816 [INFO] Saved: vol4-078.txt (1968 chars)
+2026-12-04 11:16:20,816 [INFO] Processing: vol4-079.png
+2026-12-04 11:16:23,627 [INFO] Saved: vol4-079.txt (2675 chars)
+2026-12-04 11:16:23,627 [INFO] Processing: vol4-080.png
+2026-12-04 11:16:26,651 [INFO] Saved: vol4-080.txt (2331 chars)
+2026-12-04 11:16:26,652 [INFO] Processing: vol4-081.png
+2026-12-04 11:16:29,865 [INFO] Saved: vol4-081.txt (2535 chars)
+2026-12-04 11:16:29,865 [INFO] Processing: vol4-082.png
+2026-12-04 11:16:32,476 [INFO] Saved: vol4-082.txt (2362 chars)
+2026-12-04 11:16:32,476 [INFO] Processing: vol4-083.png
+2026-12-04 11:16:35,300 [INFO] Saved: vol4-083.txt (2178 chars)
+2026-12-04 11:16:35,330 [INFO] Processing: vol4-084.png
+2026-12-04 11:16:37,630 [INFO] Saved: vol4-084.txt (2250 chars)
+2026-12-04 11:16:37,630 [INFO] Processing: vol4-085.png
+2026-12-04 11:16:39,850 [INFO] Saved: vol4-085.txt (2020 chars)
+2026-12-04 11:16:39,850 [INFO] Processing: vol4-086.png
+2026-12-04 11:16:42,431 [INFO] Saved: vol4-086.txt (2290 chars)
+2026-12-04 11:16:42,431 [INFO] Processing: vol4-087.png
+2026-12-04 11:16:44,864 [INFO] Saved: vol4-087.txt (2439 chars)
+2026-12-04 11:16:44,864 [INFO] Processing: vol4-088.png
+2026-12-04 11:16:46,906 [INFO] Saved: vol4-088.txt (2076 chars)
+2026-12-04 11:16:46,906 [INFO] Processing: vol4-089.png
+2026-12-04 11:16:49,702 [INFO] Saved: vol4-089.txt (2722 chars)
+2026-12-04 11:16:49,703 [INFO] Processing: vol4-090.png
+2026-12-04 11:16:52,713 [INFO] Saved: vol4-090.txt (2688 chars)
+2026-12-04 11:16:52,713 [INFO] Processing: vol4-091.png
+2026-12-04 11:16:55,172 [INFO] Saved: vol4-091.txt (2406 chars)
+2026-12-04 11:16:55,172 [INFO] Processing: vol4-092.png
+2026-12-04 11:16:57,409 [INFO] Saved: vol4-092.txt (2204 chars)
+2026-12-04 11:16:57,409 [INFO] Processing: vol4-093.png
+2026-12-04 11:17:00,194 [INFO] Saved: vol4-093.txt (2530 chars)
+2026-12-04 11:17:00,195 [INFO] Processing: vol4-094.png
+2026-12-04 11:17:03,300 [INFO] Saved: vol4-094.txt (3129 chars)
+2026-12-04 11:17:03,300 [INFO] Processing: vol4-095.png
+2026-12-04 11:17:05,875 [INFO] Saved: vol4-095.txt (2444 chars)
+2026-12-04 11:17:05,875 [INFO] Processing: vol4-096.png
+2026-12-04 11:17:08,479 [INFO] Saved: vol4-096.txt (2387 chars)
+2026-12-04 11:17:08,479 [INFO] Processing: vol4-097.png
+2026-12-04 11:17:11,149 [INFO] Saved: vol4-097.txt (2491 chars)
+2026-12-04 11:17:11,149 [INFO] Processing: vol4-098.png
+2026-12-04 11:17:14,642 [INFO] Saved: vol4-098.txt (2682 chars)
+2026-12-04 11:17:14,642 [INFO] Processing: vol4-099.png
+2026-12-04 11:17:17,783 [INFO] Saved: vol4-099.txt (2657 chars)
+2026-12-04 11:17:17,784 [INFO] Processing: vol4-100.png
+2026-12-04 11:17:21,621 [INFO] Saved: vol4-100.txt (3198 chars)
+2026-12-04 11:17:21,621 [INFO] Processing: vol4-101.png
+2026-12-04 11:17:24,718 [INFO] Saved: vol4-101.txt (2643 chars)
+2026-12-04 11:17:24,718 [INFO] Processing: vol4-102.png
+2026-12-04 11:17:27,752 [INFO] Saved: vol4-102.txt (2638 chars)
+2026-12-04 11:17:27,752 [INFO] Processing: vol4-103.png
+2026-12-04 11:17:31,404 [INFO] Saved: vol4-103.txt (3228 chars)
+2026-12-04 11:17:31,404 [INFO] Processing: vol4-104.png
+2026-12-04 11:17:34,547 [INFO] Saved: vol4-104.txt (2866 chars)
+2026-12-04 11:17:34,547 [INFO] Processing: vol4-105.png
+2026-12-04 11:17:37,835 [INFO] Saved: vol4-105.txt (2955 chars)
+2026-12-04 11:17:37,835 [INFO] Processing: vol4-106.png
+2026-12-04 11:17:40,916 [INFO] Saved: vol4-106.txt (2573 chars)
+2026-12-04 11:17:40,916 [INFO] Processing: vol4-107.png
+2026-12-04 11:17:44,142 [INFO] Saved: vol4-107.txt (2693 chars)
+2026-12-04 11:17:44,142 [INFO] Processing: vol4-108.png
+2026-12-04 11:17:47,385 [INFO] Saved: vol4-108.txt (2854 chars)
+2026-12-04 11:17:47,385 [INFO] Processing: vol4-109.png
+2026-12-04 11:17:49,980 [INFO] Saved: vol4-109.txt (2076 chars)
+2026-12-04 11:17:49,980 [INFO] Processing: vol4-110.png
+2026-12-04 11:17:53,503 [INFO] Saved: vol4-110.txt (3121 chars)
+2026-12-04 11:17:53,504 [INFO] Processing: vol4-111.png
+2026-12-04 11:17:56,937 [INFO] Saved: vol4-111.txt (2848 chars)
+2026-12-04 11:17:56,937 [INFO] Processing: vol4-112.png
+2026-12-04 11:18:00,182 [INFO] Saved: vol4-112.txt (2823 chars)
+2026-12-04 11:18:00,182 [INFO] Processing: vol4-113.png
+2026-12-04 11:18:03,089 [INFO] Saved: vol4-113.txt (2570 chars)
+2026-12-04 11:18:03,089 [INFO] Processing: vol4-114.png
+2026-12-04 11:18:05,666 [INFO] Saved: vol4-114.txt (2244 chars)
+2026-12-04 11:18:05,666 [INFO] Processing: vol4-115.png
+2026-12-04 11:18:08,473 [INFO] Saved: vol4-115.txt (2562 chars)
+2026-12-04 11:18:08,473 [INFO] Processing: vol4-116.png
+2026-12-04 11:18:10,472 [INFO] Saved: vol4-116.txt (1704 chars)
+2026-12-04 11:18:10,472 [INFO] Processing: vol4-117.png
+2026-12-04 11:18:13,916 [INFO] Saved: vol4-117.txt (2934 chars)
+2026-12-04 11:18:13,917 [INFO] Processing: vol4-118.png
+2026-12-04 11:18:17,178 [INFO] Saved: vol4-118.txt (2867 chars)
+2026-12-04 11:18:17,178 [INFO] Processing: vol4-119.png
+2026-12-04 11:18:19,383 [INFO] Saved: vol4-119.txt (1875 chars)
+2026-12-04 11:18:19,383 [INFO] Processing: vol4-120.png
+2026-12-04 11:18:22,104 [INFO] Saved: vol4-120.txt (2501 chars)
+2026-12-04 11:18:22,104 [INFO] Processing: vol4-121.png
+2026-12-04 11:18:24,635 [INFO] Saved: vol4-121.txt (2149 chars)
+2026-12-04 11:18:24,635 [INFO] Processing: vol4-122.png
+2026-12-04 11:18:26,591 [INFO] Saved: vol4-122.txt (1786 chars)
+2026-12-04 11:18:26,591 [INFO] Processing: vol4-123.png
+2026-12-04 11:18:28,576 [INFO] Saved: vol4-123.txt (1736 chars)
+2026-12-04 11:18:28,577 [INFO] Processing: vol4-124.png
+2026-12-04 11:18:31,723 [INFO] Saved: vol4-124.txt (3048 chars)
+2026-12-04 11:18:31,723 [INFO] Processing: vol4-125.png
+2026-12-04 11:18:34,513 [INFO] Saved: vol4-125.txt (2743 chars)
+2026-12-04 11:18:34,513 [INFO] Processing: vol4-126.png
+2026-12-04 11:18:37,690 [INFO] Saved: vol4-126.txt (2644 chars)
+2026-12-04 11:18:37,690 [INFO] Processing: vol4-127.png
+2026-12-04 11:18:41,301 [INFO] Saved: vol4-127.txt (3332 chars)
+2026-12-04 11:18:41,301 [INFO] Processing: vol4-128.png
+2026-12-04 11:18:43,095 [INFO] Saved: vol4-128.txt (1468 chars)
+2026-12-04 11:18:43,095 [INFO] Processing: vol4-129.png
+2026-12-04 11:18:46,111 [INFO] Saved: vol4-129.txt (2621 chars)
+2026-12-04 11:18:46,111 [INFO] Processing: vol4-130.png
+2026-12-04 11:18:49,232 [INFO] Saved: vol4-130.txt (2433 chars)
+2026-12-04 11:18:49,232 [INFO] Processing: vol4-131.png
+2026-12-04 11:18:52,315 [INFO] Saved: vol4-131.txt (2857 chars)
+2026-12-04 11:18:52,315 [INFO] Processing: vol4-132.png
+2026-12-04 11:18:55,400 [INFO] Saved: vol4-132.txt (3045 chars)
+2026-12-04 11:18:55,403 [INFO] Processing: vol4-133.png
+2026-12-04 11:18:58,517 [INFO] Saved: vol4-133.txt (2986 chars)
+2026-12-04 11:18:58,517 [INFO] Processing: vol4-134.png
+2026-12-04 11:19:01,130 [INFO] Saved: vol4-134.txt (2300 chars)
+2026-12-04 11:19:01,130 [INFO] Processing: vol4-135.png
+2026-12-04 11:19:04,100 [INFO] Saved: vol4-135.txt (2910 chars)
+2026-12-04 11:19:04,100 [INFO] Processing: vol4-136.png
+2026-12-04 11:19:07,437 [INFO] Saved: vol4-136.txt (3269 chars)
+2026-12-04 11:19:07,437 [INFO] Processing: vol4-137.png
+2026-12-04 11:19:09,895 [INFO] Saved: vol4-137.txt (2139 chars)
+2026-12-04 11:19:09,895 [INFO] Processing: vol4-138.png
+2026-12-04 11:19:13,733 [INFO] Saved: vol4-138.txt (3811 chars)
+2026-12-04 11:19:13,733 [INFO] Processing: vol4-139.png
+2026-12-04 11:19:17,205 [INFO] Tesseract log for vol4-139.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:19:17,205 [INFO] Saved: vol4-139.txt (3430 chars)
+2026-12-04 11:19:17,205 [INFO] Processing: vol4-140.png
+2026-12-04 11:19:20,014 [INFO] Saved: vol4-140.txt (2525 chars)
+2026-12-04 11:19:20,014 [INFO] Processing: vol4-141.png
+2026-12-04 11:19:20,685 [INFO] Saved: vol4-141.txt (468 chars)
+2026-12-04 11:19:20,685 [INFO] Processing: vol4-142.png
+2026-12-04 11:19:23,190 [INFO] Saved: vol4-142.txt (2610 chars)
+2026-12-04 11:19:23,190 [INFO] Processing: vol4-143.png
+2026-12-04 11:19:26,241 [INFO] Saved: vol4-143.txt (3005 chars)
+2026-12-04 11:19:26,241 [INFO] Processing: vol4-144.png
+2026-12-04 11:19:29,543 [INFO] Saved: vol4-144.txt (3176 chars)
+2026-12-04 11:19:29,543 [INFO] Processing: vol4-145.png
+2026-12-04 11:19:32,402 [INFO] Tesseract log for vol4-145.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:19:32,402 [INFO] Saved: vol4-145.txt (2916 chars)
+2026-12-04 11:19:32,402 [INFO] Processing: vol4-146.png
+2026-12-04 11:19:35,455 [INFO] Tesseract log for vol4-146.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:19:35,455 [INFO] Saved: vol4-146.txt (2955 chars)
+2026-12-04 11:19:35,455 [INFO] Processing: vol4-147.png
+2026-12-04 11:19:38,436 [INFO] Saved: vol4-147.txt (2791 chars)
+2026-12-04 11:19:38,436 [INFO] Processing: vol4-148.png
+2026-12-04 11:19:42,133 [INFO] Saved: vol4-148.txt (3675 chars)
+2026-12-04 11:19:42,133 [INFO] Processing: vol4-149.png
+2026-12-04 11:19:43,082 [INFO] Saved: vol4-149.txt (592 chars)
+2026-12-04 11:19:43,082 [INFO] Processing: vol4-150.png
+2026-12-04 11:19:46,505 [INFO] Saved: vol4-150.txt (2770 chars)
+2026-12-04 11:19:46,505 [INFO] Processing: vol4-151.png
+2026-12-04 11:19:48,643 [INFO] Saved: vol4-151.txt (1678 chars)
+2026-12-04 11:19:48,643 [INFO] Processing: vol4-152.png
+2026-12-04 11:19:51,614 [INFO] Saved: vol4-152.txt (2424 chars)
+2026-12-04 11:19:51,614 [INFO] Processing: vol4-153.png
+2026-12-04 11:19:54,991 [INFO] Saved: vol4-153.txt (2988 chars)
+2026-12-04 11:19:54,991 [INFO] Processing: vol4-154.png
+2026-12-04 11:19:58,065 [INFO] Saved: vol4-154.txt (2452 chars)
+2026-12-04 11:19:58,065 [INFO] Processing: vol4-155.png
+2026-12-04 11:20:00,327 [INFO] Saved: vol4-155.txt (1922 chars)
+2026-12-04 11:20:00,327 [INFO] Processing: vol4-156.png
+2026-12-04 11:20:03,527 [INFO] Tesseract log for vol4-156.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:03,528 [INFO] Saved: vol4-156.txt (2660 chars)
+2026-12-04 11:20:03,528 [INFO] Processing: vol4-157.png
+2026-12-04 11:20:06,916 [INFO] Tesseract log for vol4-157.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:06,916 [INFO] Saved: vol4-157.txt (2824 chars)
+2026-12-04 11:20:06,916 [INFO] Processing: vol4-158.png
+2026-12-04 11:20:10,291 [INFO] Saved: vol4-158.txt (2556 chars)
+2026-12-04 11:20:10,291 [INFO] Processing: vol4-159.png
+2026-12-04 11:20:11,856 [INFO] Saved: vol4-159.txt (1371 chars)
+2026-12-04 11:20:11,856 [INFO] Processing: vol4-160.png
+2026-12-04 11:20:13,581 [INFO] Tesseract log for vol4-160.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:13,582 [INFO] Saved: vol4-160.txt (1536 chars)
+2026-12-04 11:20:13,582 [INFO] Processing: vol4-161.png
+2026-12-04 11:20:15,991 [INFO] Tesseract log for vol4-161.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:16,021 [INFO] Saved: vol4-161.txt (1918 chars)
+2026-12-04 11:20:16,021 [INFO] Processing: vol4-162.png
+2026-12-04 11:20:19,151 [INFO] Saved: vol4-162.txt (2607 chars)
+2026-12-04 11:20:19,151 [INFO] Processing: vol4-163.png
+2026-12-04 11:20:21,340 [INFO] Saved: vol4-163.txt (1670 chars)
+2026-12-04 11:20:21,340 [INFO] Processing: vol4-164.png
+2026-12-04 11:20:23,397 [INFO] Saved: vol4-164.txt (1713 chars)
+2026-12-04 11:20:23,397 [INFO] Processing: vol4-165.png
+2026-12-04 11:20:26,498 [INFO] Tesseract log for vol4-165.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:26,498 [INFO] Saved: vol4-165.txt (2515 chars)
+2026-12-04 11:20:26,498 [INFO] Processing: vol4-166.png
+2026-12-04 11:20:29,155 [INFO] Saved: vol4-166.txt (2109 chars)
+2026-12-04 11:20:29,155 [INFO] Processing: vol4-167.png
+2026-12-04 11:20:33,412 [INFO] Saved: vol4-167.txt (4128 chars)
+2026-12-04 11:20:33,413 [INFO] Processing: vol4-168.png
+2026-12-04 11:20:37,887 [INFO] Saved: vol4-168.txt (4130 chars)
+2026-12-04 11:20:37,887 [INFO] Processing: vol4-169.png
+2026-12-04 11:20:39,300 [INFO] Saved: vol4-169.txt (1018 chars)
+2026-12-04 11:20:39,300 [INFO] Processing: vol4-170.png
+2026-12-04 11:20:43,324 [INFO] Saved: vol4-170.txt (3235 chars)
+2026-12-04 11:20:43,324 [INFO] Processing: vol4-171.png
+2026-12-04 11:20:46,367 [INFO] Saved: vol4-171.txt (2739 chars)
+2026-12-04 11:20:46,367 [INFO] Processing: vol4-172.png
+2026-12-04 11:20:49,163 [INFO] Saved: vol4-172.txt (2438 chars)
+2026-12-04 11:20:49,163 [INFO] Processing: vol4-173.png
+2026-12-04 11:20:52,139 [INFO] Saved: vol4-173.txt (2460 chars)
+2026-12-04 11:20:52,139 [INFO] Processing: vol4-174.png
+2026-12-04 11:20:55,160 [INFO] Tesseract log for vol4-174.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:20:55,160 [INFO] Saved: vol4-174.txt (3002 chars)
+2026-12-04 11:20:55,160 [INFO] Processing: vol4-175.png
+2026-12-04 11:20:57,878 [INFO] Saved: vol4-175.txt (2169 chars)
+2026-12-04 11:20:57,878 [INFO] Processing: vol4-176.png
+2026-12-04 11:21:00,950 [INFO] Tesseract log for vol4-176.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:21:00,951 [INFO] Saved: vol4-176.txt (2762 chars)
+2026-12-04 11:21:00,951 [INFO] Processing: vol4-177.png
+2026-12-04 11:21:04,255 [INFO] Saved: vol4-177.txt (2809 chars)
+2026-12-04 11:21:04,256 [INFO] Processing: vol4-178.png
+2026-12-04 11:21:08,515 [INFO] Saved: vol4-178.txt (3344 chars)
+2026-12-04 11:21:08,515 [INFO] Processing: vol4-179.png
+2026-12-04 11:21:11,934 [INFO] Saved: vol4-179.txt (2568 chars)
+2026-12-04 11:21:11,934 [INFO] Processing: vol4-180.png
+2026-12-04 11:21:15,332 [INFO] Saved: vol4-180.txt (2700 chars)
+2026-12-04 11:21:15,332 [INFO] Processing: vol4-181.png
+2026-12-04 11:21:18,307 [INFO] Saved: vol4-181.txt (2495 chars)
+2026-12-04 11:21:18,308 [INFO] Processing: vol4-182.png
+2026-12-04 11:21:21,025 [INFO] Saved: vol4-182.txt (2679 chars)
+2026-12-04 11:21:21,025 [INFO] Processing: vol4-183.png
+2026-12-04 11:21:21,634 [INFO] Saved: vol4-183.txt (244 chars)
+2026-12-04 11:21:21,634 [INFO] Processing: vol4-184.png
+2026-12-04 11:21:24,126 [INFO] Tesseract log for vol4-184.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:21:24,127 [INFO] Saved: vol4-184.txt (2523 chars)
+2026-12-04 11:21:24,127 [INFO] Processing: vol4-185.png
+2026-12-04 11:21:27,321 [INFO] Saved: vol4-185.txt (2833 chars)
+2026-12-04 11:21:27,321 [INFO] Processing: vol4-186.png
+2026-12-04 11:21:30,976 [INFO] Tesseract log for vol4-186.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:21:30,976 [INFO] Saved: vol4-186.txt (3180 chars)
+2026-12-04 11:21:30,976 [INFO] Processing: vol4-187.png
+2026-12-04 11:21:33,624 [INFO] Saved: vol4-187.txt (2417 chars)
+2026-12-04 11:21:33,624 [INFO] Processing: vol4-188.png
+2026-12-04 11:21:36,946 [INFO] Saved: vol4-188.txt (2978 chars)
+2026-12-04 11:21:36,946 [INFO] Processing: vol4-189.png
+2026-12-04 11:21:40,296 [INFO] Saved: vol4-189.txt (2932 chars)
+2026-12-04 11:21:40,296 [INFO] Processing: vol4-190.png
+2026-12-04 11:21:44,292 [INFO] Saved: vol4-190.txt (3530 chars)
+2026-12-04 11:21:44,292 [INFO] Processing: vol4-191.png
+2026-12-04 11:21:46,737 [INFO] Tesseract log for vol4-191.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:21:46,737 [INFO] Saved: vol4-191.txt (1773 chars)
+2026-12-04 11:21:46,737 [INFO] Processing: vol4-192.png
+2026-12-04 11:21:47,862 [INFO] Saved: vol4-192.txt (807 chars)
+2026-12-04 11:21:47,862 [INFO] Processing: vol4-193.png
+2026-12-04 11:21:50,990 [INFO] Saved: vol4-193.txt (3094 chars)
+2026-12-04 11:21:50,990 [INFO] Processing: vol4-194.png
+2026-12-04 11:21:54,463 [INFO] Saved: vol4-194.txt (3227 chars)
+2026-12-04 11:21:54,463 [INFO] Processing: vol4-195.png
+2026-12-04 11:21:57,540 [INFO] Saved: vol4-195.txt (3159 chars)
+2026-12-04 11:21:57,540 [INFO] Processing: vol4-196.png
+2026-12-04 11:22:00,914 [INFO] Saved: vol4-196.txt (3451 chars)
+2026-12-04 11:22:00,915 [INFO] Processing: vol4-197.png
+2026-12-04 11:22:04,396 [INFO] Saved: vol4-197.txt (3573 chars)
+2026-12-04 11:22:04,396 [INFO] Processing: vol4-198.png
+2026-12-04 11:22:07,627 [INFO] Tesseract log for vol4-198.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:22:07,627 [INFO] Saved: vol4-198.txt (2863 chars)
+2026-12-04 11:22:07,627 [INFO] Processing: vol4-199.png
+2026-12-04 11:22:11,219 [INFO] Saved: vol4-199.txt (3198 chars)
+2026-12-04 11:22:11,219 [INFO] Processing: vol4-200.png
+2026-12-04 11:22:14,044 [INFO] Saved: vol4-200.txt (2436 chars)
+2026-12-04 11:22:14,044 [INFO] Processing: vol4-201.png
+2026-12-04 11:22:17,839 [INFO] Saved: vol4-201.txt (3901 chars)
+2026-12-04 11:22:17,839 [INFO] Processing: vol4-202.png
+2026-12-04 11:22:21,497 [INFO] Saved: vol4-202.txt (3307 chars)
+2026-12-04 11:22:21,497 [INFO] Processing: vol4-203.png
+2026-12-04 11:22:24,964 [INFO] Saved: vol4-203.txt (2860 chars)
+2026-12-04 11:22:24,993 [INFO] Processing: vol4-204.png
+2026-12-04 11:22:28,855 [INFO] Saved: vol4-204.txt (3753 chars)
+2026-12-04 11:22:28,855 [INFO] Processing: vol4-205.png
+2026-12-04 11:22:31,745 [INFO] Saved: vol4-205.txt (2461 chars)
+2026-12-04 11:22:31,745 [INFO] Processing: vol4-206.png
+2026-12-04 11:22:34,767 [INFO] Saved: vol4-206.txt (2732 chars)
+2026-12-04 11:22:34,767 [INFO] Processing: vol4-207.png
+2026-12-04 11:22:38,332 [INFO] Saved: vol4-207.txt (3076 chars)
+2026-12-04 11:22:38,332 [INFO] Processing: vol4-208.png
+2026-12-04 11:22:41,670 [INFO] Saved: vol4-208.txt (2996 chars)
+2026-12-04 11:22:41,670 [INFO] Processing: vol4-209.png
+2026-12-04 11:22:45,330 [INFO] Saved: vol4-209.txt (3500 chars)
+2026-12-04 11:22:45,331 [INFO] Processing: vol4-210.png
+2026-12-04 11:22:48,470 [INFO] Saved: vol4-210.txt (3017 chars)
+2026-12-04 11:22:48,500 [INFO] Processing: vol4-211.png
+2026-12-04 11:22:51,303 [INFO] Saved: vol4-211.txt (2197 chars)
+2026-12-04 11:22:51,303 [INFO] Processing: vol4-212.png
+2026-12-04 11:22:55,353 [INFO] Saved: vol4-212.txt (3690 chars)
+2026-12-04 11:22:55,353 [INFO] Processing: vol4-213.png
+2026-12-04 11:22:58,213 [INFO] Tesseract log for vol4-213.png:
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+2026-12-04 11:22:58,213 [INFO] Saved: vol4-213.txt (2722 chars)
+2026-12-04 11:22:58,213 [INFO] Processing: vol4-214.png
+2026-12-04 11:23:00,879 [INFO] Saved: vol4-214.txt (2506 chars)
+2026-12-04 11:23:00,879 [INFO] Processing: vol4-215.png
+2026-12-04 11:23:04,026 [INFO] Saved: vol4-215.txt (2824 chars)
+2026-12-04 11:23:04,026 [INFO] Processing: vol4-216.png
+2026-12-04 11:23:07,351 [INFO] Saved: vol4-216.txt (3242 chars)
+2026-12-04 11:23:07,352 [INFO] Processing: vol4-217.png
+2026-12-04 11:23:09,601 [INFO] Saved: vol4-217.txt (2257 chars)
+2026-12-04 11:23:09,601 [INFO] Processing: vol4-218.png
+2026-12-04 11:23:13,260 [INFO] Saved: vol4-218.txt (3070 chars)
+2026-12-04 11:23:13,260 [INFO] Batch OCR complete.
