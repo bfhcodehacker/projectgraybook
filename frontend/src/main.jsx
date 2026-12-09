@@ -2,6 +2,7 @@ import { StrictMode, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import ReactMarkdown from 'react-markdown'
 import { Anchor, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, ChevronDown, FileText, Plus, Search, SlidersHorizontal } from 'lucide-react'
+import Methodology from './Methodology'
 import '@fontsource-variable/inter'
 import '@fontsource/dm-serif-display/latin-400.css'
 import './styles.css'
@@ -9,6 +10,7 @@ import './styles.css'
 const VOLUMES_URL = 'https://www.ibiblio.org/anrs/graybook.html'
 const ARCHIVE_URL = 'https://www.usnwcarchives.org/repositories/2/digital_objects/22'
 const PHOTO_URL = 'https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CV-6)_underway_in_the_Pacific_Ocean,_in_June_1941_(80-G-K-14254).jpg'
+const METHODOLOGY_PATH = '/methodology'
 const VOLUMES = [1, 2, 3, 4, 5, 6, 7, 8]
 const YEARS = [1941, 1942, 1943, 1944, 1945]
 const EMPTY_FILTERS = { volume: '', year: '' }
@@ -17,6 +19,27 @@ const EXAMPLES = [
   'When did Marines land on Guadalcanal?',
   'What was reported after the attack on Pearl Harbor?',
 ]
+
+function onMethodologyPage() {
+  return window.location.pathname.replace(/\/$/, '') === METHODOLOGY_PATH
+}
+
+function Masthead({ showMethodology, navigate }) {
+  return (
+    <header className="masthead">
+      <div className="frame masthead-inner">
+        <a className="brand" href="/" onClick={navigate}>
+          <span className="brand-mark"><Anchor size={20} strokeWidth={1.65} aria-hidden="true" /></span> Gray Books Archive
+        </a>
+        <nav className="masthead-nav" aria-label="Main navigation">
+          <a href="/" onClick={navigate} aria-current={showMethodology ? undefined : 'page'}>Archive chat</a>
+          <a href={METHODOLOGY_PATH} onClick={navigate} aria-current={showMethodology ? 'page' : undefined}>Methodology</a>
+          <a href={VOLUMES_URL} target="_blank" rel="noreferrer">Original volumes <ArrowUpRight size={15} aria-hidden="true" /></a>
+        </nav>
+      </div>
+    </header>
+  )
+}
 
 function ArchiveCard() {
   return (
@@ -130,6 +153,7 @@ function ArchiveFilters({ filters, setFilters }) {
 }
 
 function App() {
+  const [showMethodology, setShowMethodology] = useState(onMethodologyPage)
   const [draft, setDraft] = useState('')
   const [turns, setTurns] = useState([])
   const [filters, setFilters] = useState(EMPTY_FILTERS)
@@ -139,6 +163,26 @@ function App() {
   const composer = useRef(null)
   const activeRequest = useRef(null)
   const nextTurnId = useRef(0)
+  const mainContent = useRef(null)
+  const focusAfterNavigation = useRef(false)
+
+  useEffect(() => {
+    function syncPage() {
+      focusAfterNavigation.current = true
+      setShowMethodology(onMethodologyPage())
+    }
+
+    window.addEventListener('popstate', syncPage)
+    return () => window.removeEventListener('popstate', syncPage)
+  }, [])
+
+  useEffect(() => {
+    document.title = showMethodology ? 'Methodology · Gray Books Archive' : 'Gray Books Archive'
+    if (focusAfterNavigation.current) {
+      mainContent.current?.focus({ preventScroll: true })
+      focusAfterNavigation.current = false
+    }
+  }, [showMethodology])
 
   useEffect(() => {
     if ((pending || error) && scrollArea.current) {
@@ -147,6 +191,20 @@ function App() {
   }, [pending, error])
 
   useEffect(() => () => activeRequest.current?.abort(), [])
+
+  function navigate(event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    event.preventDefault()
+    const destination = event.currentTarget.pathname
+    const nextShowMethodology = destination === METHODOLOGY_PATH
+    if (nextShowMethodology === showMethodology) return
+
+    window.history.pushState(null, '', destination)
+    window.scrollTo(0, 0)
+    focusAfterNavigation.current = true
+    setShowMethodology(nextShowMethodology)
+  }
 
   async function send(text, retryId) {
     const question = text.trim()
@@ -211,65 +269,63 @@ function App() {
 
   return (
     <>
-      <header className="masthead">
-        <div className="frame masthead-inner">
-          <div className="brand"><span className="brand-mark"><Anchor size={20} strokeWidth={1.65} aria-hidden="true" /></span> Gray Books Archive</div>
-          <a href={VOLUMES_URL} target="_blank" rel="noreferrer">Original volumes <ArrowUpRight size={15} aria-hidden="true" /></a>
-        </div>
-      </header>
-      <main className="frame">
-        <div className="intro">
-          <p className="eyebrow">Pacific Fleet Command Summary</p>
-          <h1>The Gray Books</h1>
-          <p className="intro-text">Explore Admiral Nimitz’s wartime records with answers cited to the original pages.</p>
-        </div>
-        <div className="workspace">
-          <section className="chat-card" aria-labelledby="chat-title">
-            <header className="chat-header">
-              <h2 id="chat-title"><BookOpen size={19} strokeWidth={1.7} aria-hidden="true" /> Archive chat</h2>
-              <button className="new-chat" type="button" onClick={newChat}><Plus size={16} aria-hidden="true" /> New chat</button>
-            </header>
-            <div className="scroll-area" ref={scrollArea}>
-              {turns.length ? (
-                <Conversation turns={turns} pending={pending} error={error} retry={() => {
-                  const last = turns.at(-1)
-                  send(last.question, last.id)
-                }} />
-              ) : (
-                <div className="welcome">
-                  <span className="welcome-mark"><Search size={23} strokeWidth={1.55} aria-hidden="true" /></span>
-                  <h3>What would you like to research?</h3>
-                  <p>Start with a ship, a battle, or a date.</p>
-                  <ul className="examples" aria-label="Suggested questions">
-                    {EXAMPLES.map((example) => (
-                      <li key={example}><button type="button" onClick={() => send(example)}>
-                        <FileText size={15} strokeWidth={1.65} aria-hidden="true" />
-                        <span>{example}</span><ArrowUpRight size={15} aria-hidden="true" />
-                      </button></li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </div>
-            <form className="compose-area" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
-              <div className="composer">
-                <label className="visually-hidden" htmlFor="question">Ask a question about the Gray Books</label>
-                <textarea id="question" ref={composer} value={draft} rows={2} maxLength={2000}
-                  placeholder="Ask about the Gray Books…" onChange={(event) => setDraft(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-                      event.preventDefault()
-                      send(draft)
-                    }
+      <Masthead showMethodology={showMethodology} navigate={navigate} />
+      <main className="frame" ref={mainContent} tabIndex={-1}>
+        {showMethodology && <Methodology />}
+        <div hidden={showMethodology}>
+          <div className="intro">
+            <p className="eyebrow">Pacific Fleet Command Summary</p>
+            <h1>The Gray Books</h1>
+            <p className="intro-text">Explore Admiral Nimitz’s wartime records with answers cited to the original pages.</p>
+          </div>
+          <div className="workspace">
+            <section className="chat-card" aria-labelledby="chat-title">
+              <header className="chat-header">
+                <h2 id="chat-title"><BookOpen size={19} strokeWidth={1.7} aria-hidden="true" /> Archive chat</h2>
+                <button className="new-chat" type="button" onClick={newChat}><Plus size={16} aria-hidden="true" /> New chat</button>
+              </header>
+              <div className="scroll-area" ref={scrollArea}>
+                {turns.length ? (
+                  <Conversation turns={turns} pending={pending} error={error} retry={() => {
+                    const last = turns.at(-1)
+                    send(last.question, last.id)
                   }} />
-                <div className="composer-tools">
-                  <ArchiveFilters filters={filters} setFilters={setFilters} />
-                  <button className="send" type="submit" disabled={!draft.trim() || pending}>Send <ArrowUp size={16} aria-hidden="true" /></button>
-                </div>
+                ) : (
+                  <div className="welcome">
+                    <span className="welcome-mark"><Search size={23} strokeWidth={1.55} aria-hidden="true" /></span>
+                    <h3>What would you like to research?</h3>
+                    <p>Start with a ship, a battle, or a date.</p>
+                    <ul className="examples" aria-label="Suggested questions">
+                      {EXAMPLES.map((example) => (
+                        <li key={example}><button type="button" onClick={() => send(example)}>
+                          <FileText size={15} strokeWidth={1.65} aria-hidden="true" />
+                          <span>{example}</span><ArrowUpRight size={15} aria-hidden="true" />
+                        </button></li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
-            </form>
-          </section>
-          <ArchiveCard />
+              <form className="compose-area" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
+                <div className="composer">
+                  <label className="visually-hidden" htmlFor="question">Ask a question about the Gray Books</label>
+                  <textarea id="question" ref={composer} value={draft} rows={2} maxLength={2000}
+                    placeholder="Ask about the Gray Books…" onChange={(event) => setDraft(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                        event.preventDefault()
+                        send(draft)
+                      }
+                    }} />
+                  <div className="composer-tools">
+                    <ArchiveFilters filters={filters} setFilters={setFilters} />
+                    <button className="send" type="submit" disabled={!draft.trim() || pending}>Send <ArrowUp size={16} aria-hidden="true" /></button>
+                  </div>
+                </div>
+              </form>
+            </section>
+            <ArchiveCard />
+          </div>
         </div>
       </main>
     </>

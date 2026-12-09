@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from .rag import ArchiveUnavailable, GrayBooksRag, ModelUnavailable, parse_question
@@ -50,4 +51,9 @@ def chat(payload: ChatRequest, request: Request) -> ChatResponse:
 
 frontend = PROJECT_ROOT / "frontend/dist"
 if frontend.is_dir():
+    @app.get("/methodology", include_in_schema=False)
+    @app.get("/methodology/", include_in_schema=False)
+    def methodology() -> FileResponse:
+        return FileResponse(frontend / "index.html", media_type="text/html")
+
     app.mount("/", StaticFiles(directory=frontend, html=True), name="frontend")

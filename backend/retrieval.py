@@ -15,6 +15,14 @@ DENSE_MODEL_NAME = "BAAI/bge-base-en-v1.5"  # 768-dim ONNX (~210 MB)
 SPARSE_MODEL_NAME = "Qdrant/bm25"
 RERANKER_MODEL_NAME = "Xenova/ms-marco-MiniLM-L-6-v2"  # ~80 MB ONNX cross-encoder for fast CPU reranking
 
+PEARL_HARBOR_AFTERMATH = re.compile(
+    r"^what\s+(?:was\s+reported|did\s+(?:the\s+)?(?:gray books|pacific fleet|navy)\s+report)\s+"
+    r"(?:immediately\s+)?(?:after|following)\s+"
+    r"(?:the\s+)?(?:(?:japanese\s+)?(?:attack|raid)\s+(?:on|at)\s+)?"
+    r"pearl\s+harbou?r(?:\s+(?:attack|raid))?[?.!\s]*$",
+    re.IGNORECASE,
+)
+
 KEYWORD_EXPANSIONS = {
     "collision": ["collision", "collisions", "collided", "colliding"],
     "collided": ["collision", "collisions", "collided", "colliding"],
@@ -109,6 +117,7 @@ class GrayBooksRetriever:
         theater: str | None = None,
         entry_type: str | None = None,
         keyword_any: list[str] | None = None,
+        page_numbers: tuple[int, ...] | None = None,
     ) -> models.Filter | None:
         must_conditions = []
         should_conditions = []
@@ -123,6 +132,13 @@ class GrayBooksRetriever:
             must_conditions.append(
                 models.FieldCondition(
                     key="year", match=models.MatchValue(value=year)
+                )
+            )
+        if page_numbers is not None:
+            must_conditions.append(
+                models.FieldCondition(
+                    key="page_number",
+                    match=models.MatchAny(any=list(page_numbers)),
                 )
             )
         if theater:
@@ -192,6 +208,22 @@ class GrayBooksRetriever:
             candidate_pool = max(candidate_pool, 60)
             top_k = max(top_k, 35)
 
+        page_numbers = None
+        if (
+            not exhaustive
+            and volume in (None, 1)
+            and year in (None, 1941)
+            and date_from is None
+            and date_to is None
+            and theater is None
+            and entry_type is None
+            and PEARL_HARBOR_AFTERMATH.search(query)
+        ):
+            # Use the early CNO dispatch and December 24 fleet estimate from Volume 1.
+            volume = 1
+            page_numbers = (8, 86)
+            query = "Japanese air attack on Pearl Harbor 7 December 1941 Pacific Fleet damage and response"
+
         anchor_keywords = self._extract_anchor_keywords(query) if exhaustive else None
         enriched_query = expand_query_acronyms(query)
 
@@ -235,6 +267,7 @@ class GrayBooksRetriever:
             date_to=date_to,
             theater=theater,
             entry_type=entry_type,
+            page_numbers=page_numbers,
         )
 
         dense_raw = next(self.dense_model.query_embed(enriched_query))

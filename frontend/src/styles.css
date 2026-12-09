@@ -25,7 +25,7 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
 .frame { width: min(1160px, calc(100% - 96px)); margin-inline: auto; }
 .masthead { background: var(--navy); color: #fbf8f0; border-bottom: 2px solid #9d8058; }
 .masthead-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; font: 400 24px/1.1 var(--serif); }
+.brand { display: flex; align-items: center; flex-shrink: 0; gap: 12px; font: 400 24px/1.1 var(--serif); text-decoration: none; }
 .brand-mark {
   width: 36px;
   height: 36px;
@@ -35,7 +35,8 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
   border-radius: 8px;
   color: #dbc396;
 }
-.masthead a {
+.masthead-nav { display: flex; align-items: center; gap: clamp(14px, 3vw, 28px); }
+.masthead-nav a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -44,7 +45,8 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
   font-weight: 530;
   text-decoration: none;
 }
-.masthead a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.masthead-nav a:hover, .masthead-nav a[aria-current='page'] { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+.masthead-nav a[aria-current='page'] { text-decoration-color: #dbc396; text-decoration-thickness: 2px; }
 
 .intro { padding: 45px 0 30px; }
 .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; color: var(--brass); font-size: 11px; font-weight: 710; letter-spacing: .16em; text-transform: uppercase; }
@@ -103,6 +105,66 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
 .archive-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 650; }
 .archive-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 
+.methodology-page { max-width: 860px; margin-inline: auto; padding-bottom: 64px; }
+.methodology-page .intro-text a { color: #285774; font-weight: 620; text-underline-offset: 3px; }
+.methodology-document {
+  padding: clamp(18px, 5vw, 48px);
+  border: 1px solid var(--rule);
+  border-radius: 15px;
+  background: var(--paper);
+  box-shadow: 0 4px 12px #23324007;
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.methodology-document h2 { margin: 0 0 12px; font: 400 clamp(27px, 4vw, 38px)/1.1 var(--serif); }
+.methodology-document h3 {
+  margin: 30px 0 12px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font: 400 clamp(22px, 3vw, 28px)/1.25 var(--serif);
+}
+.methodology-document p, .methodology-document ul { margin: 0 0 12px; }
+.methodology-document ul { padding-inline-start: 1.25em; }
+.methodology-document li + li, .methodology-document li > ul { margin-top: 7px; }
+.methodology-document > :last-child { margin-bottom: 0; }
+.methodology-document code { font-family: ui-monospace, monospace; }
+.methodology-document :not(pre) > code {
+  padding: .12em .3em;
+  border-radius: 4px;
+  background: #f4f1e8;
+  font-size: .86em;
+}
+.methodology-document pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #2c4151;
+  border-radius: 9px;
+  color: #f4f4ef;
+  background: var(--navy);
+  font-size: 12px;
+  line-height: 1.65;
+}
+.methodology-document a { color: #285774; text-underline-offset: 3px; }
+.methodology-scripts { margin-bottom: 20px; padding: 20px clamp(18px, 5vw, 48px); }
+.methodology-scripts h2 { margin-bottom: 5px; font-size: 25px; }
+.methodology-scripts p { color: var(--muted); }
+.methodology-scripts ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.methodology-scripts li + li { margin-top: 0; }
+.methodology-scripts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #f9f7f0;
+}
+.methodology-scripts a:hover { background: #f3ede0; }
+.methodology-scripts a svg { flex-shrink: 0; }
+.methodology-scripts a code { padding: 0; background: transparent; }
+
 .conversation { padding: 22px; color: var(--ink); font-size: 14px; line-height: 1.6; }
 .exchange { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
 .exchange:last-child { margin-bottom: 0; }
@@ -154,7 +216,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
   .brand { font-size: 20px; gap: 8px; }
   .brand-mark { width: 30px; height: 30px; }
   .brand-mark svg { width: 17px; }
-  .masthead a { font-size: 11px; gap: 3px; }
+  .masthead-nav a { font-size: 12px; gap: 4px; }
   .intro { padding: 30px 0 22px; }
   .intro-text { font-size: 14px; }
   .workspace { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 36px; }
@@ -164,6 +226,14 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
   .compose-area, .conversation { padding: 12px; }
   .composer textarea { font-size: 16px; }
   .archive-photo img { max-height: 285px; object-fit: cover; }
+  .methodology-page { padding-bottom: 36px; }
+  .methodology-document { font-size: 14px; }
+  .methodology-document h3 { margin-top: 22px; padding-top: 18px; }
+}
+
+@media (max-width: 510px) {
+  .masthead-inner { flex-wrap: wrap; padding-block: 11px; }
+  .masthead-nav { flex-basis: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
