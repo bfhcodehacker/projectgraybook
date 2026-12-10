@@ -7,13 +7,13 @@ from fastapi import FastAPI, HTTPException, Path as PathParameter, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
 
+from .pages import page_text_path
 from .rag import ArchiveUnavailable, GrayBooksRag, ModelUnavailable, parse_question
 from .schemas import ChatRequest, ChatResponse, SearchRequest, SearchResponse, SearchResult, Source
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INDEX = PROJECT_ROOT / "data/qdrant_gray_books"
-EXTRACTED_TEXT = PROJECT_ROOT / "data/All_text"
 PAGE_IMAGES = PROJECT_ROOT / "data/Final_images"
 PAGE_IMAGE_TYPES = {".jpg": "image/jpeg", ".png": "image/png"}
 
@@ -40,10 +40,6 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-def page_text_path(volume: int, page_number: int) -> Path:
-    return EXTRACTED_TEXT / f"vol{volume}-{page_number:03d}.txt"
-
-
 def page_image_path(volume: int, page_number: int) -> Path | None:
     stem = PAGE_IMAGES / f"Vol{volume}" / f"vol{volume}-{page_number:03d}"
     for suffix in PAGE_IMAGE_TYPES:
@@ -51,6 +47,12 @@ def page_image_path(volume: int, page_number: int) -> Path | None:
         if path.is_file():
             return path
     return None
+
+
+def source_image_url(request: Request, source: Source) -> str | None:
+    if page_image_path(source.volume, source.page_number) is None:
+        return None
+    return request.url_for("page_image", volume=source.volume, page_number=source.page_number).path
 
 
 @app.get("/api/pages/{volume}/{page_number}", response_class=PlainTextResponse)
@@ -95,9 +97,13 @@ def chat(payload: ChatRequest, request: Request) -> ChatResponse:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     try:
-        return request.app.state.rag.ask(payload, question, filters)
+        response = request.app.state.rag.ask(payload, question, filters)
     except (ArchiveUnavailable, ModelUnavailable) as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    for source in response.sources:
+        source.page_image_url = source_image_url(request, source)
+    return response
 
 
 @app.post("/api/search", response_model=SearchResponse)
@@ -119,21 +125,16 @@ def search(payload: SearchRequest, request: Request) -> SearchResponse:
             continue
 
         source = Source.from_match(match, excerpt)
+        source.page_image_url = source_image_url(request, source)
         page_text_url = None
         if page_text_path(source.volume, source.page_number).is_file():
             page_text_url = request.url_for(
                 "extracted_page", volume=source.volume, page_number=source.page_number
             ).path
-        page_image_url = None
-        if page_image_path(source.volume, source.page_number) is not None:
-            page_image_url = request.url_for(
-                "page_image", volume=source.volume, page_number=source.page_number
-            ).path
         results.append(SearchResult(
             **source.model_dump(),
             rerank_score=match["rerank_score"],
             page_text_url=page_text_url,
-            page_image_url=page_image_url,
         ))
     return SearchResponse(query=payload.query, results=results)
 

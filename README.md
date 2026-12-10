@@ -55,6 +55,8 @@ curl -sS http://127.0.0.1:8000/api/search \
 
 `POST /api/chat` accepts a question, optional filters, and up to two previous question/answer pairs for follow-up context. The browser keeps the conversation in memory until you start a new chat or reload. Open `/docs` for the request and response schemas. `GET /api/health` reports API liveness.
 
+Under **Gray Book excerpts**, expand a source and select **View page image** to open the matching scan in the chat.
+
 ```bash
 curl -sS http://127.0.0.1:8000/api/chat \
   -H 'Content-Type: application/json' \

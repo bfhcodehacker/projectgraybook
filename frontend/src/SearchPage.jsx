@@ -1,30 +1,20 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Image, Search } from 'lucide-react'
-import PageImageDialog from './PageImageDialog'
+import { ChevronDown, Search } from 'lucide-react'
+import { PageImageLink } from './PageImageDialog'
 import VolumeYearFields from './VolumeYearFields'
 
 const PREVIEW_LENGTH = 440
 const RESULT_LIMITS = [10, 25, 50, 100]
 
 function SearchResult({ result, onViewPage }) {
-  const { volume, page_number, oahu_date, entry_type, originator, dtg, excerpt, page_image_url, rerank_score } = result
+  const { volume, page_number, oahu_date, entry_type, originator, dtg, excerpt, rerank_score } = result
   const metadata = [oahu_date, entry_type.replaceAll('_', ' '), originator, dtg].filter(Boolean)
 
   return (
     <article className="archive-search-result">
       <header className="archive-search-result-header">
         <h3>Volume {volume} · Page {page_number}</h3>
-        {page_image_url && (
-          <a className="archive-search-page-link" href={page_image_url} aria-haspopup="dialog"
-            aria-label={`View page image for Volume ${volume}, page ${page_number}`} onClick={(event) => {
-              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-              event.preventDefault()
-              event.currentTarget.focus({ preventScroll: true })
-              onViewPage(result)
-            }}>
-            View page image <Image size={14} aria-hidden="true" />
-          </a>
-        )}
+        <PageImageLink page={result} onViewPage={onViewPage} />
       </header>
       <p className="archive-search-meta">
         {metadata.join(' · ')}
@@ -43,21 +33,16 @@ function SearchResult({ result, onViewPage }) {
   )
 }
 
-export default function SearchPage({ active }) {
+export default function SearchPage({ onViewPage }) {
   const [query, setQuery] = useState('')
   const [filters, setFilters] = useState({ volume: '', year: '', entry_type: '' })
   const [limit, setLimit] = useState(RESULT_LIMITS[0])
   const [response, setResponse] = useState(null)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
-  const [selectedPage, setSelectedPage] = useState(null)
   const activeRequest = useRef(null)
 
   useEffect(() => () => activeRequest.current?.abort(), [])
-
-  useEffect(() => {
-    if (!active) setSelectedPage(null)
-  }, [active])
 
   async function submit(event) {
     event.preventDefault()
@@ -155,12 +140,9 @@ export default function SearchPage({ active }) {
       {matchCount > 0 && (
         <ul className="archive-search-results" aria-label="Search results">
           {response.results.map((result) => (
-            <li key={result.id}><SearchResult result={result} onViewPage={setSelectedPage} /></li>
+            <li key={result.id}><SearchResult result={result} onViewPage={onViewPage} /></li>
           ))}
         </ul>
-      )}
-      {active && selectedPage && (
-        <PageImageDialog key={selectedPage.page_image_url} page={selectedPage} onClose={() => setSelectedPage(null)} />
       )}
     </div>
   )

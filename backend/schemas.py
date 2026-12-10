@@ -52,6 +52,7 @@ class Source(BaseModel):
     originator: str | None = None
     dtg: str | None = None
     excerpt: str
+    page_image_url: str | None = None
 
     @classmethod
     def from_match(cls, match: dict, excerpt: str) -> Self:
@@ -75,7 +76,6 @@ class Source(BaseModel):
 class SearchResult(Source):
     rerank_score: float
     page_text_url: str | None = None
-    page_image_url: str | None = None
 
 
 class SearchResponse(BaseModel):

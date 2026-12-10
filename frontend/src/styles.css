@@ -132,8 +132,8 @@ button, a, summary, select, textarea { -webkit-tap-highlight-color: transparent;
 .archive-search-results { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .archive-search-result-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 4px; }
 .archive-search-result h3 { margin: 0; font-size: 16px; font-weight: 670; }
-.archive-search-page-link { display: inline-flex; align-items: center; gap: 4px; padding: 0; border: 0; background: transparent; color: #285774; font-size: 13px; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
-.archive-search-page-link:hover { color: var(--ink); }
+.page-image-link { display: inline-flex; align-items: center; gap: 4px; color: #285774; font-size: 13px; font-weight: 620; text-decoration: underline; text-underline-offset: 3px; }
+.page-image-link:hover { color: var(--ink); }
 .archive-search-meta { margin: 0 0 10px; color: var(--muted); font-size: 12px; text-transform: capitalize; }
 .archive-search-result blockquote, .archive-search-preview {
   display: block;
@@ -282,6 +282,7 @@ details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .source-label { font-weight: 670; }
 .source-date, .source-meta { color: var(--muted); }
 .source-content { padding: 0 0 10px; }
+.source-content .page-image-link { margin-bottom: 8px; }
 .source-meta { font-size: 11px; margin: 0 0 7px; text-transform: capitalize; }
 .source-content blockquote { margin: 0; max-height: 250px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: 8px 10px; border-left: 2px solid #b49a70; background: #fffdf8; font-size: 12px; }
 .pending { display: flex; align-items: center; gap: 9px; margin: 17px 0 0; color: var(--muted); font-size: 13px; }

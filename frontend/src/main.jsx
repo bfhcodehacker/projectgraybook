@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import ReactMarkdown from 'react-markdown'
 import { Anchor, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, ChevronDown, FileText, Plus, Search, SlidersHorizontal } from 'lucide-react'
 import Methodology from './Methodology'
+import PageImageDialog, { PageImageLink } from './PageImageDialog'
 import SearchPage from './SearchPage'
 import VolumeYearFields from './VolumeYearFields'
 import '@fontsource-variable/inter'
@@ -75,7 +76,7 @@ function ArchiveCard() {
   )
 }
 
-function Sources({ sources }) {
+function Sources({ sources, onViewPage }) {
   if (!sources.length) return null
 
   return (
@@ -91,6 +92,7 @@ function Sources({ sources }) {
             </summary>
             <div className="source-content">
               <p className="source-meta">{[source.entry_type.replaceAll('_', ' '), source.originator, source.dtg].filter(Boolean).join(' · ')}</p>
+              <PageImageLink page={source} onViewPage={onViewPage} />
               <blockquote>{source.excerpt}</blockquote>
             </div>
           </details>
@@ -100,7 +102,7 @@ function Sources({ sources }) {
   )
 }
 
-function Conversation({ turns, pending, error, retry }) {
+function Conversation({ turns, pending, error, retry, onViewPage }) {
   return (
     <div className="conversation" role="log" aria-label="Conversation" aria-live="polite">
       {turns.map((turn) => (
@@ -117,7 +119,7 @@ function Conversation({ turns, pending, error, retry }) {
                   {turn.answer}
                 </ReactMarkdown>
               </div>
-              <Sources sources={turn.sources} />
+              <Sources sources={turn.sources} onViewPage={onViewPage} />
             </div>
           )}
         </div>
@@ -154,6 +156,7 @@ function App() {
   const [filters, setFilters] = useState(EMPTY_FILTERS)
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [selectedPage, setSelectedPage] = useState(null)
   const scrollArea = useRef(null)
   const composer = useRef(null)
   const activeRequest = useRef(null)
@@ -164,6 +167,7 @@ function App() {
   useEffect(() => {
     function syncPage() {
       focusAfterNavigation.current = true
+      setSelectedPage(null)
       setPage(currentPage())
     }
 
@@ -197,6 +201,7 @@ function App() {
     window.history.pushState(null, '', destination)
     window.scrollTo(0, 0)
     focusAfterNavigation.current = true
+    setSelectedPage(null)
     setPage(destination)
   }
 
@@ -266,7 +271,7 @@ function App() {
       <Masthead page={page} navigate={navigate} />
       <main className="frame" ref={mainContent} tabIndex={-1}>
         {page === METHODOLOGY_PATH && <Methodology />}
-        <div hidden={page !== SEARCH_PATH}><SearchPage active={page === SEARCH_PATH} /></div>
+        <div hidden={page !== SEARCH_PATH}><SearchPage onViewPage={setSelectedPage} /></div>
         <div hidden={page !== '/'}>
           <div className="intro">
             <p className="eyebrow">Pacific Fleet Command Summary</p>
@@ -281,7 +286,7 @@ function App() {
               </header>
               <div className="scroll-area" ref={scrollArea}>
                 {turns.length ? (
-                  <Conversation turns={turns} pending={pending} error={error} retry={() => {
+                  <Conversation turns={turns} pending={pending} error={error} onViewPage={setSelectedPage} retry={() => {
                     const last = turns.at(-1)
                     send(last.question, last.id)
                   }} />
@@ -322,6 +327,9 @@ function App() {
             <ArchiveCard />
           </div>
         </div>
+        {selectedPage && (
+          <PageImageDialog key={selectedPage.page_image_url} page={selectedPage} onClose={() => setSelectedPage(null)} />
+        )}
       </main>
     </>
   )

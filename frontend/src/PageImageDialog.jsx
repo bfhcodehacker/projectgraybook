@@ -1,4 +1,23 @@
 import { useEffect, useRef, useState } from 'react'
+import { Image } from 'lucide-react'
+
+export function PageImageLink({ page, onViewPage }) {
+  if (!page.page_image_url) return null
+
+  function openImage(event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    event.currentTarget.focus({ preventScroll: true })
+    onViewPage(page)
+  }
+
+  return (
+    <a className="page-image-link" href={page.page_image_url} aria-haspopup="dialog"
+      aria-label={`View page image for Volume ${page.volume}, page ${page.page_number}`} onClick={openImage}>
+      View page image <Image size={14} aria-hidden="true" />
+    </a>
+  )
+}
 
 export default function PageImageDialog({ page, onClose }) {
   const dialog = useRef(null)

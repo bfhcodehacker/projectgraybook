@@ -6,6 +6,7 @@ from threading import Lock
 import httpx
 from pydantic import ValidationError
 
+from .pages import page_passages
 from .retrieval import PEARL_HARBOR_AFTERMATH, GrayBooksRetriever
 from .schemas import ChatRequest, ChatResponse, Filters, Source
 
@@ -79,21 +80,26 @@ def select_excerpts(matches: list[dict], cutoff: float) -> tuple[list[Source], s
         if remaining < 300:
             break
 
-        raw_text = match["raw_text"].strip()
-        if not raw_text:
-            continue
-
         # Give subsequent matches room if an OCR chunk spans several pages.
-        reference = f"[S{len(sources) + 1}]"
-        excerpt_limit = min(3200, remaining - len(reference) - 10)
-        excerpt = raw_text[:excerpt_limit].rstrip()
-        if len(raw_text) > excerpt_limit:
-            excerpt += " …"
-        block = f"{reference}\n{excerpt}"
-        blocks.append(block)
-        remaining -= len(block) + 7
+        chunk_remaining = 3200
+        passages = list(page_passages(match))
+        for page_number, passage in passages:
+            if remaining < 300 or chunk_remaining <= 0:
+                break
+            reference = f"[S{len(sources) + 1}]"
+            excerpt_limit = min(chunk_remaining, remaining - len(reference) - 10)
+            excerpt = passage[:excerpt_limit].rstrip()
+            chunk_remaining -= len(excerpt)
+            if len(passage) > excerpt_limit:
+                excerpt += " …"
+            block = f"{reference}\n{excerpt}"
+            blocks.append(block)
+            remaining -= len(block) + 7
+            source_id = f"{chunk_id}:{page_number}" if len(passages) > 1 else chunk_id
+            sources.append(Source.from_match(
+                dict(match, chunk_id=source_id, page_number=page_number), excerpt
+            ))
         seen.add(chunk_id)
-        sources.append(Source.from_match(match, excerpt))
 
     return sources, "\n\n---\n\n".join(blocks)
 
@@ -205,7 +211,8 @@ class GrayBooksRag:
         if pearl_harbor_report:
             question_with_excerpts += (
                 "\n\nAnswer the question in no more than three short bullets. "
-                "Summarize only the clearest findings. Cite each bullet with its excerpt identifier, such as [S1]."
+                "Summarize only the clearest findings. Base each bullet on a single excerpt "
+                "and cite its identifier, such as [S1]."
             )
         answer = self.complete([
             {"role": "system", "content": SYSTEM_PROMPT},
