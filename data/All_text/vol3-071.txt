@@ -1,0 +1,40 @@
+DECLASSIFIED a
+eo | | FUEL REQUIREMENTS (Bbis) _
+Explanation of column headings: ;
+. oo. (1) Type in Task Force, . 7
+Ca ; {2} Average bunker capacity for type.
+3) Fuel required from PEARL to attack position. .
+(4) Fuel required for 24 days at 15 knots. |
+(5) Fuel required for 6 days at rhe speed,
+(6) Sum of columns (3), (ny end (5) minus 1/2 column (2) x
+number type in task force,
+~ i . 33000 3h. oth, seh 209325
+ACV 22100  hbd,O 9600 3600 654,00
+. _ DD 34,00 2997 ; 64,80 - 6000 578634 oo
+. CO . 853359
+TF 7.1L 4& ACV ~ . .
+- 2 OBB Distance PEARL to Initial Point (4 20%) ae
+. . 22 DD .- 2400 miles,
+ll APA '* 6.7 days at 15 knots.
+; AKA a |
+‘OBB - 33000 7705 27600 1800 73610 oy
+© = acy =——siB2100 «5S * 2680 9600 3600 19320
+DD 3400 — 1809 . 6480 - 6000 276958 .
+36988
+TF 7,2 4 ACV —— so oo,
+pos 2 OBB Distance PEARL to Initial Point (/ 20%)
+17 DD 3100 miles. _
+. 9 APA 8.6 days at 15 knots © . .
+. OBB _ 33000 _ . 9890 © 27600 1800 77980
+ACV 22100 , 3440 9600 © 3600 26360
+DD 3400 2322 64,80 6000 22273k
+327074
+| TF 7,3 & CV (Ex CL) Distance PEARL to Initial Point (/ 20%)
+2 CA 3700 miles
+a CV (Ex CL) 14700 7519 17520 - 15000 130956
+|. VY CA ; 20000 8034 18720 — 16800 67108
+om DD : 34,00 2781 6480 6000 — 162732 _.
+A. . 36078
+TY 7,4 #$$This submarine TF will require no logistic support while
+in area, .
+, -3- 1331

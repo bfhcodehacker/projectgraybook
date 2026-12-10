@@ -79,10 +79,6 @@ def select_excerpts(matches: list[dict], cutoff: float) -> tuple[list[Source], s
         if remaining < 300:
             break
 
-        date_label = match.get("oahu_date") or "Unknown date"
-        if date_label.casefold().startswith("unknown date"):
-            date_label = "Unknown date"
-        citation = f"[Vol {match['volume']}, p. {match['page_number']} | {date_label}]"
         raw_text = match["raw_text"].strip()
         if not raw_text:
             continue
@@ -97,12 +93,7 @@ def select_excerpts(matches: list[dict], cutoff: float) -> tuple[list[Source], s
         blocks.append(block)
         remaining -= len(block) + 7
         seen.add(chunk_id)
-        sources.append(Source(
-            id=chunk_id, citation=citation, volume=match["volume"],
-            page_number=match["page_number"], oahu_date=date_label,
-            entry_type=match.get("entry_type") or "unknown",
-            originator=match.get("originator"), dtg=match.get("dtg"), excerpt=excerpt,
-        ))
+        sources.append(Source.from_match(match, excerpt))
 
     return sources, "\n\n---\n\n".join(blocks)
 
@@ -139,7 +130,15 @@ class GrayBooksRag:
                 self.retriever.close()
         self.http.close()
 
-    def retrieve(self, query: str, filters: Filters, exhaustive: bool) -> list[dict]:
+    def retrieve(
+        self,
+        query: str,
+        filters: Filters,
+        exhaustive: bool = False,
+        *,
+        top_k: int = 6,
+        focus_pearl_harbor: bool = True,
+    ) -> list[dict]:
         # Local Qdrant opens the index once for this process and shares it across requests.
         with self.retrieval_lock:
             if not (self.index_path / "meta.json").is_file():
@@ -147,7 +146,14 @@ class GrayBooksRag:
             try:
                 if self.retriever is None:
                     self.retriever = GrayBooksRetriever(self.index_path)
-                return self.retriever.search(query, exhaustive=exhaustive, **filters.model_dump())
+                return self.retriever.search(
+                    query,
+                    top_k=top_k,
+                    candidate_pool=max(20, top_k * 2),
+                    exhaustive=exhaustive,
+                    focus_pearl_harbor=focus_pearl_harbor,
+                    **filters.model_dump(),
+                )
             except Exception as exc:
                 logger.exception("Gray Books retrieval failed for %s", self.index_path)
                 raise ArchiveUnavailable("The archive search is unavailable. Check the index and retrieval models.") from exc

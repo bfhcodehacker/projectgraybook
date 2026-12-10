@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import ReactMarkdown from 'react-markdown'
 import { Anchor, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, ChevronDown, FileText, Plus, Search, SlidersHorizontal } from 'lucide-react'
 import Methodology from './Methodology'
+import SearchPage from './SearchPage'
+import VolumeYearFields from './VolumeYearFields'
 import '@fontsource-variable/inter'
 import '@fontsource/dm-serif-display/latin-400.css'
 import './styles.css'
@@ -11,8 +13,12 @@ const VOLUMES_URL = 'https://www.ibiblio.org/anrs/graybook.html'
 const ARCHIVE_URL = 'https://www.usnwcarchives.org/repositories/2/digital_objects/22'
 const PHOTO_URL = 'https://commons.wikimedia.org/wiki/File:USS_Enterprise_(CV-6)_underway_in_the_Pacific_Ocean,_in_June_1941_(80-G-K-14254).jpg'
 const METHODOLOGY_PATH = '/methodology'
-const VOLUMES = [1, 2, 3, 4, 5, 6, 7, 8]
-const YEARS = [1941, 1942, 1943, 1944, 1945]
+const SEARCH_PATH = '/search'
+const PAGE_TITLES = {
+  '/': 'Gray Books Archive',
+  [SEARCH_PATH]: 'Archive search · Gray Books Archive',
+  [METHODOLOGY_PATH]: 'Methodology · Gray Books Archive',
+}
 const EMPTY_FILTERS = { volume: '', year: '' }
 const EXAMPLES = [
   'What did the Gray Books report about Midway?',
@@ -20,11 +26,12 @@ const EXAMPLES = [
   'What was reported after the attack on Pearl Harbor?',
 ]
 
-function onMethodologyPage() {
-  return window.location.pathname.replace(/\/$/, '') === METHODOLOGY_PATH
+function currentPage() {
+  const path = window.location.pathname.replace(/\/$/, '')
+  return Object.hasOwn(PAGE_TITLES, path) ? path : '/'
 }
 
-function Masthead({ showMethodology, navigate }) {
+function Masthead({ page, navigate }) {
   return (
     <header className="masthead">
       <div className="frame masthead-inner">
@@ -32,8 +39,9 @@ function Masthead({ showMethodology, navigate }) {
           <span className="brand-mark"><Anchor size={20} strokeWidth={1.65} aria-hidden="true" /></span> Gray Books Archive
         </a>
         <nav className="masthead-nav" aria-label="Main navigation">
-          <a href="/" onClick={navigate} aria-current={showMethodology ? undefined : 'page'}>Archive chat</a>
-          <a href={METHODOLOGY_PATH} onClick={navigate} aria-current={showMethodology ? 'page' : undefined}>Methodology</a>
+          <a href="/" onClick={navigate} aria-current={page === '/' ? 'page' : undefined}>Archive chat</a>
+          <a href={SEARCH_PATH} onClick={navigate} aria-current={page === SEARCH_PATH ? 'page' : undefined}>Search</a>
+          <a href={METHODOLOGY_PATH} onClick={navigate} aria-current={page === METHODOLOGY_PATH ? 'page' : undefined}>Methodology</a>
           <a href={VOLUMES_URL} target="_blank" rel="noreferrer">Original volumes <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
       </div>
@@ -132,20 +140,7 @@ function ArchiveFilters({ filters, setFilters }) {
     <details className="filters">
       <summary><SlidersHorizontal size={15} aria-hidden="true" /> Filters{active ? ` (${active})` : ''} <ChevronDown size={13} aria-hidden="true" /></summary>
       <div className="filter-panel">
-        <label>
-          Volume
-          <select value={filters.volume} onChange={(event) => setFilters({ ...filters, volume: event.target.value })}>
-            <option value="">All volumes</option>
-            {VOLUMES.map((volume) => <option key={volume} value={volume}>Volume {volume}</option>)}
-          </select>
-        </label>
-        <label>
-          Year
-          <select value={filters.year} onChange={(event) => setFilters({ ...filters, year: event.target.value })}>
-            <option value="">All years</option>
-            {YEARS.map((year) => <option key={year} value={year}>{year}</option>)}
-          </select>
-        </label>
+        <VolumeYearFields filters={filters} setFilters={setFilters} />
         {active > 0 && <button className="reset-filters" type="button" onClick={() => setFilters(EMPTY_FILTERS)}>Clear filters</button>}
       </div>
     </details>
@@ -153,7 +148,7 @@ function ArchiveFilters({ filters, setFilters }) {
 }
 
 function App() {
-  const [showMethodology, setShowMethodology] = useState(onMethodologyPage)
+  const [page, setPage] = useState(currentPage)
   const [draft, setDraft] = useState('')
   const [turns, setTurns] = useState([])
   const [filters, setFilters] = useState(EMPTY_FILTERS)
@@ -169,7 +164,7 @@ function App() {
   useEffect(() => {
     function syncPage() {
       focusAfterNavigation.current = true
-      setShowMethodology(onMethodologyPage())
+      setPage(currentPage())
     }
 
     window.addEventListener('popstate', syncPage)
@@ -177,12 +172,12 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = showMethodology ? 'Methodology · Gray Books Archive' : 'Gray Books Archive'
+    document.title = PAGE_TITLES[page]
     if (focusAfterNavigation.current) {
       mainContent.current?.focus({ preventScroll: true })
       focusAfterNavigation.current = false
     }
-  }, [showMethodology])
+  }, [page])
 
   useEffect(() => {
     if ((pending || error) && scrollArea.current) {
@@ -197,13 +192,12 @@ function App() {
 
     event.preventDefault()
     const destination = event.currentTarget.pathname
-    const nextShowMethodology = destination === METHODOLOGY_PATH
-    if (nextShowMethodology === showMethodology) return
+    if (destination === page) return
 
     window.history.pushState(null, '', destination)
     window.scrollTo(0, 0)
     focusAfterNavigation.current = true
-    setShowMethodology(nextShowMethodology)
+    setPage(destination)
   }
 
   async function send(text, retryId) {
@@ -269,10 +263,11 @@ function App() {
 
   return (
     <>
-      <Masthead showMethodology={showMethodology} navigate={navigate} />
+      <Masthead page={page} navigate={navigate} />
       <main className="frame" ref={mainContent} tabIndex={-1}>
-        {showMethodology && <Methodology />}
-        <div hidden={showMethodology}>
+        {page === METHODOLOGY_PATH && <Methodology />}
+        <div hidden={page !== SEARCH_PATH}><SearchPage active={page === SEARCH_PATH} /></div>
+        <div hidden={page !== '/'}>
           <div className="intro">
             <p className="eyebrow">Pacific Fleet Command Summary</p>
             <h1>The Gray Books</h1>

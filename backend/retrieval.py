@@ -198,6 +198,8 @@ class GrayBooksRetriever:
         date_to: date | None = None,
         theater: str | None = None,
         entry_type: str | None = None,
+        *,
+        focus_pearl_harbor: bool = True,
     ) -> list[dict]:
         """
         Two-stage ONNX retrieval tuned for CPU execution:
@@ -210,7 +212,8 @@ class GrayBooksRetriever:
 
         page_numbers = None
         if (
-            not exhaustive
+            focus_pearl_harbor
+            and not exhaustive
             and volume in (None, 1)
             and year in (None, 1941)
             and date_from is None

@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_validator
 
@@ -36,6 +36,12 @@ class ChatRequest(BaseModel):
     filters: Filters = Field(default_factory=Filters)
 
 
+class SearchRequest(BaseModel):
+    query: Question
+    filters: Filters = Field(default_factory=Filters)
+    limit: int = Field(default=10, ge=1, le=100)
+
+
 class Source(BaseModel):
     id: str
     citation: str
@@ -46,6 +52,35 @@ class Source(BaseModel):
     originator: str | None = None
     dtg: str | None = None
     excerpt: str
+
+    @classmethod
+    def from_match(cls, match: dict, excerpt: str) -> Self:
+        date_label = match.get("oahu_date") or "Unknown date"
+        if date_label.casefold().startswith("unknown date"):
+            date_label = "Unknown date"
+
+        return cls(
+            id=match["chunk_id"],
+            citation=f"[Vol {match['volume']}, p. {match['page_number']} | {date_label}]",
+            volume=match["volume"],
+            page_number=match["page_number"],
+            oahu_date=date_label,
+            entry_type=match.get("entry_type") or "unknown",
+            originator=match.get("originator"),
+            dtg=match.get("dtg"),
+            excerpt=excerpt,
+        )
+
+
+class SearchResult(Source):
+    rerank_score: float
+    page_text_url: str | None = None
+    page_image_url: str | None = None
+
+
+class SearchResponse(BaseModel):
+    query: str
+    results: list[SearchResult]
 
 
 class ChatResponse(BaseModel):

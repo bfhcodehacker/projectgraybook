@@ -1,0 +1,52 @@
+7 ‘onpre ~ 7 ~ i f
+: rte ) ~~ a |
+18 0005 CINCPAC TO CINCAFPAC INFO COMINCH, CINCPAC PEARL, MARCOXPS, ETC. (CONT'D) .
+i : (C) Avoid having 100% of the MarDivs in action at 1 time which would
+. create an undesirable and impracticable peak of replacement and supply re- ©
+quirements at a time when ample numbers of Army Divisions should be available, |
+: |
+; !
+he ~N 18 1210 CINCPOA ADV TO COMSOPAC INFO CINCAFPAC ,COMGENPOA, CINCPOA PEARL HQ. |
+CINCAFPAC 16076 of 12 May and ComGenPOA's BJ 61223, Cincpoa has no
+objection to the release of Headquarters and Headquarters Company SoPac '
+; Base Command for transfer to MANILA subject to the understanding that the : |
+. senior U.S. Army officer remaining in the South Pacific reports to ComSoPac
+. for purposes involved in accomplishment of missions assigned ComSoPac under .
+the authority of basic directive approved by the President on March 30 1942
+and such joint logistical procedures still in effect as were established |
+pursuant to the joint directive from the Chief of Staff, U.S. Army and ;
+Cominch forwarded by Cominch serial 1428 of 8 March 1943. . |
+e 18 0742 CINCPOA ADV TO CINCBPF INFO CIF 57. : |
+Your 170702, TF 57 is required for further operations as early as ,
+| practicable in July consistent with battle damage being made good. Request ’
+you advise date when force will be ready to leave LEYTE for future operations.
+My intentions for future use of TF 57 will be sent to you as early as possible,
+18 0631 CINCPAC ADV TO COMINCH INFO CINCPAC P@ARL, |
+yy ULTRA. Cominch 151525, Captured documents and P@W information identify 18°
+submarines operating in Hawaiian waters on or just prior to 7 December 1941,
+Information available on general plan of employment but details available in
+only a few cases, Information from confidential sources more complete than
+, from Ultra which adds little to the general picture,
+. 17 0607 MARSHALL TO RICHARDSON INFO MACARTHUR, KELLS. RICHAZDSON 190250 passed to
+CINCPAC BOTH, COMGEN "TEN REAR FOR INFO. |
+| om, WARX 83531. Deferred is action on requests URad RJ 61269 May 14 and CP |
+ad 13436 May 11 and letter referred to therein, pending Joint Chiefs of Staff
+decision expected at an early date as to next operation.
+19 0357 RICHARDSON TO CINCPAC ADV INFO CINCAFPAC CINCPAC PEARL , CGSOPACBACOM, COSOPAC.
+_ RJ 61628, Movement of Gen. Gilbreath and his Hdqtrs personnel from SoPac
+to ANTLA was ordered by CINCAFPAC 16076 of 12150 and ComGenPOA RJ 61223 of
+; 1306456
+| Your 1/1341 May was received subsequent to action initiated above and es-
+. tablished standard procedure for release of units from POA to CINCAFPAC, Recom-
+mend it not be permitted to interfere with the movement of Gen. Gilbreath's
+7 , personnel inasmich this movement will in no way affect the functioning of the
+| es SoPacBaCom under Gen, Murray, the movement ordered by CINCAFPAC is largely
+an administrative transfer of a portion of the bulk overhead allotment of
+| USAFPOA rather than a transfer of units, and the movement is in process of
+accomplishment,
+oS Request radio concurrence earliest, ,
+| NM 19 0827 RICHARDSON TO CIICPAC ADV INFO CINCPAC PEARL, WAROPDIV CGCPRC CGSF PZ CINCAFPAC. |
+: RJ 61659. As a result of action referred to in reference am obliged to ad-
+yise you that this Hdqtrs will be unable to logistically support oneration
+LONGTOM based on planned target date of 20 Auge 45 as directed. References ares,
+(A)WARX 83531,DTG 171607 May, (B) RJ 61269 DIG 140228 May. J |
